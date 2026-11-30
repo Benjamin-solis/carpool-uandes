@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+
+  --color-ink: #101828;
+  --color-muted: #667085;
+  --color-line: #e7e9ee;
+  --color-navy: #0b1f3a;
+  --color-navy-2: #18324f;
+  --color-mint: #00b39b;
+  --color-mint-soft: #e2f7f2;
+  --color-mint-ink: #0a6b5c;
+  --color-sand: #f8f8f5;
+  --color-amber-soft: #fff6e5;
+  --color-amber-ink: #8a5b00;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(900px 600px at 8% -12%, #e6efe8 0%, transparent 62%),
+    radial-gradient(760px 520px at 94% -4%, #e7edf5 0%, transparent 58%),
+    #f1f2ee;
+}
+
+.phone {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(16, 24, 40, 0.06),
+    0 30px 70px -28px rgba(11, 31, 58, 0.32);
+}
+
+.leaflet-container {
+  background: #eef2ee;
+  font: inherit;
+  z-index: 0;
+}
+
+.leaflet-container a {
+  color: inherit;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-in {
+  animation: toast-in 220ms ease-out both;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
